@@ -1,0 +1,19 @@
+services:                       # the list of containers to run
+  postgres:                     # name we give this container
+    image: postgres:16          # which software to download (PostgreSQL v16)
+    environment:                # settings passed into the container
+      POSTGRES_USER: shop       # database username
+      POSTGRES_PASSWORD: shop_pw   # database password
+      POSTGRES_DB: shopflow     # database to create on first start
+    ports: ["5432:5432"]        # your Mac port : container port
+    volumes: [pgdata:/var/lib/postgresql/data]   # keep data after restart
+
+  redis:
+    image: redis:7
+    ports: ["6379:6379"]
+
+  rabbitmq:
+    image: rabbitmq:3-management    # includes the web dashboard
+    ports: ["5672:5672", "15672:15672"]   # 5672 = messages, 15672 = dashboard
+volumes:
+  pgdata:                       # declares the storage used by postgres above
